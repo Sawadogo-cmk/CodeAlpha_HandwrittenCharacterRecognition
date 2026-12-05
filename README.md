@@ -1,26 +1,58 @@
-# ✍️ Handwritten Character Recognition — CodeAlpha ML Internship
+<div align="center">
 
-A Convolutional Neural Network (CNN) that recognizes handwritten digits (MNIST), deployed as an interactive Streamlit web app.
+# ✍️ Handwritten Digit Recognition
 
-🚀 **Live app:** [https://codealpha-handwritten-character-recognition.streamlit.app/](https://codealpha-handwritten-character-recognition.streamlit.app/)
+### Draw a digit. A CNN reads it in milliseconds.
 
-**Intern:** Sawadogo Noé  
-**Program:** CodeAlpha Machine Learning Internship (Nov 10 – Dec 10, 2026)
+<a href="https://codealpha-handwritten-character-recognition.streamlit.app/">
+  <img src="screenshots/app_draw_prediction.png" alt="App demo: a hand-drawn 2 recognized with 100% confidence" width="900">
+</a>
+
+<br><br>
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://codealpha-handwritten-character-recognition.streamlit.app/)
+
+![Accuracy](https://img.shields.io/badge/Test%20accuracy-99.31%25-A78BFA?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+
+**[🚀 Try the live app](https://codealpha-handwritten-character-recognition.streamlit.app/)** · **[📊 Results](#-results)** · **[⚙️ Run locally](#-run-locally)**
+
+</div>
 
 ---
 
-## 📌 Project Overview
+## 📸 Screenshots
 
-End-to-end deep learning pipeline for handwritten digit recognition, covering preprocessing, CNN design, training, evaluation, and real-time inference via a web interface.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/app_home.png" alt="Home screen with drawing canvas"><br>
+      <b>🏠 Home</b> · draw on the canvas
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/app_samples.png" alt="Samples mode predicting a 0"><br>
+      <b>🖼️ Samples</b> · test on real MNIST images
+    </td>
+  </tr>
+</table>
 
-- **Dataset:** [MNIST](http://yann.lecun.com/exdb/mnist/) (60,000 train / 10,000 test, 28×28 grayscale)
-- **Framework:** TensorFlow / Keras 2.21
-- **Web App:** Streamlit
-- **Test accuracy:** **99.31 %**
+## ✨ Features
+
+| | |
+|---|---|
+| 🖌️ **Draw** | Sketch a digit with your mouse or finger, prediction updates live |
+| 📤 **Upload** | Drop any PNG/JPG of a handwritten digit |
+| 🖼️ **Samples** | One click on built-in MNIST samples |
+| 🎯 **Top-3 + confidence** | Confidence ring, top-3 guesses and full probability chart |
+| 👁️ **What the network sees** | View the 28×28 image actually fed to the model |
 
 ---
 
-## 🧠 Model Architecture
+## 🧠 Model
+
+A compact CNN trained on **MNIST** (60,000 train / 10,000 test, 28×28 grayscale).
 
 ```text
 Input (28×28×1)
@@ -32,24 +64,24 @@ Input (28×28×1)
   → Dense(10, Softmax)
 ```
 
-**Total trainable parameters:** 130,890 (~511 KB).
+**130,890 parameters (~511 KB)**, trained in about 5 minutes on CPU (10 epochs).
 
 ---
 
 ## 📊 Results
 
-Evaluated on the 10,000-image MNIST test set:
+<div align="center">
 
-| Metric | Value |
-|---|---|
-| Test Accuracy | **99.31 %** |
-| Precision (macro) | 0.9931 |
-| Recall (macro) | 0.9931 |
-| F1-score (macro) | 0.9931 |
-| Trainable parameters | 130,890 (~511 KB) |
-| Training time (CPU) | ~5 min (10 epochs) |
+| 🎯 Accuracy | 📐 Precision | 🔁 Recall | ⚖️ F1-score |
+|:---:|:---:|:---:|:---:|
+| **99.31 %** | 0.9931 | 0.9931 | 0.9931 |
 
-### Per-class performance
+</div>
+
+Only **~69 errors on 10,000 test images**, and no digit scores below 98.8 % F1.
+
+<details>
+<summary><b>Per-class performance</b> (click to expand)</summary>
 
 | Digit | Precision | Recall | F1-score |
 |:---:|:---:|:---:|:---:|
@@ -64,47 +96,50 @@ Evaluated on the 10,000-image MNIST test set:
 | 8 | 0.9979 | 0.9928 | 0.9954 |
 | 9 | 0.9891 | 0.9921 | 0.9906 |
 
-### Visualizations
+</details>
 
-![Training Curves](results/training_curves.png)
-![Confusion Matrix](results/confusion_matrix.png)
-![ROC Curves](results/roc_curves.png)
-
-The model makes only ~69 errors on 10,000 test images, with no class below 98.8 % F1 — indicating balanced performance across all digits.
+<table>
+  <tr>
+    <td align="center"><img src="results/training_curves.png" alt="Training curves"><br><b>Training curves</b></td>
+    <td align="center"><img src="results/confusion_matrix.png" alt="Confusion matrix"><br><b>Confusion matrix</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="results/roc_curves.png" alt="ROC curves" width="60%"><br><b>ROC curves</b></td>
+  </tr>
+</table>
 
 ---
 
-## 🌐 Live Demo
-
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://codealpha-handwritten-character-recognition.streamlit.app/)
-
-**👉 [https://codealpha-handwritten-character-recognition.streamlit.app/](https://codealpha-handwritten-character-recognition.streamlit.app/)**
-
-Draw a digit with your mouse, upload an image or pick a sample — the CNN predicts in real time.
-
-### 📸 Screenshots
-
-**Home**
-
-![Home screen](screenshots/app_home.png)
-
-**Drawing a digit → real-time prediction**
-
-![Drawn digit prediction](screenshots/app_draw_prediction.png)
-
-**Sample images mode**
-
-![Samples mode](screenshots/app_samples.png)
-
-Run it locally:
+## ⚙️ Run locally
 
 ```bash
+# 1. Clone and set up
+git clone https://github.com/Sawadogo-cmk/CodeAlpha_HandwrittenCharacterRecognition.git
+cd CodeAlpha_HandwrittenCharacterRecognition
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # macOS / Linux
+pip install -r requirements.txt
+
+# 2. Launch the app
 streamlit run app/streamlit_app.py
 ```
 
+<details>
+<summary><b>Train, evaluate and predict from the command line</b></summary>
+
+```bash
+cd src
+python train.py                                   # → models/cnn_mnist.h5 + training curves
+python evaluate.py                                # → metrics, confusion matrix, ROC in results/
+python predict.py --image ../samples/digit_7_0.png
+```
+
+</details>
+
 ---
 
-## 🗂 Project Structure
+## 🗂 Project structure
 
 ```text
 ├── .streamlit/config.toml        # app theme
@@ -116,72 +151,27 @@ streamlit run app/streamlit_app.py
 │   ├── evaluate.py               # metrics + plots
 │   ├── predict.py                # CLI single-image inference
 │   └── export_sample.py          # export MNIST samples as PNG
-├── models/
-│   └── cnn_mnist.h5              # trained model (511 KB)
+├── models/cnn_mnist.h5           # trained model (511 KB)
 ├── results/                      # metrics, confusion matrix, ROC, curves
-├── screenshots/                  # app screenshots for this README
 ├── samples/                      # sample images for testing
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── screenshots/                  # app screenshots for this README
+└── requirements.txt
 ```
 
 ---
 
-## 🚀 How to Run
+## 🔮 Next steps
 
-### 1. Setup
-
-```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-### 2. Train the model
-
-```bash
-cd src
-python train.py
-```
-
-Produces `models/cnn_mnist.h5` and `results/training_curves.png`.
-
-### 3. Evaluate
-
-```bash
-python evaluate.py
-```
-
-Outputs accuracy, per-class report, confusion matrix, ROC curves in `results/`.
-
-### 4. Predict on a single image
-
-```bash
-python predict.py --image ../samples/digit_7_0.png
-```
-
-### 5. Launch the web app
-
-```bash
-cd ..
-streamlit run app/streamlit_app.py
-```
+- 🔤 Extend to **EMNIST** (letters a–z, A–Z)
+- 📝 Full-word recognition with **CRNN + CTC loss**
+- 🔄 Data augmentation (rotation, shift, zoom) for real-world robustness
 
 ---
 
-## 🔮 Future Improvements
+<div align="center">
 
-- Extend to EMNIST (letters a–z, A–Z).
-- Full-word recognition with CRNN + CTC loss.
-- Data augmentation (rotation, shift, zoom) for real-world robustness.
+**Made by Sawadogo Noé** · CodeAlpha Machine Learning Internship (Nov 10 – Dec 10, 2026)
 
----
+⭐ If you like this project, give it a star!
 
-## 📜 License
-
-Educational project — CodeAlpha Internship, 2026.
+</div>
