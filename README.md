@@ -2,6 +2,8 @@
 
 A Convolutional Neural Network (CNN) that recognizes handwritten digits (MNIST), deployed as an interactive Streamlit web app.
 
+🚀 **Live app:** [https://codealpha-handwritten-character-recognition.streamlit.app/](https://codealpha-handwritten-character-recognition.streamlit.app/)
+
 **Intern:** Sawadogo Noé  
 **Program:** CodeAlpha Machine Learning Internship (Nov 10 – Dec 10, 2026)
 
@@ -74,21 +76,38 @@ The model makes only ~69 errors on 10,000 test images, with no class below 98.8 
 
 ## 🌐 Live Demo
 
-Run the interactive web app locally:
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://codealpha-handwritten-character-recognition.streamlit.app/)
+
+**👉 [https://codealpha-handwritten-character-recognition.streamlit.app/](https://codealpha-handwritten-character-recognition.streamlit.app/)**
+
+Draw a digit with your mouse, upload an image or pick a sample — the CNN predicts in real time.
+
+### 📸 Screenshots
+
+**Home**
+
+![Home screen](screenshots/app_home.png)
+
+**Drawing a digit → real-time prediction**
+
+![Drawn digit prediction](screenshots/app_draw_prediction.png)
+
+**Sample images mode**
+
+![Samples mode](screenshots/app_samples.png)
+
+Run it locally:
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
-
-Draw a digit with your mouse or upload an image — the CNN predicts in real time.
-
-<!-- Add your Streamlit Cloud URL here once deployed: [**Launch App**](https://your-app-url.streamlit.app) -->
 
 ---
 
 ## 🗂 Project Structure
 
 ```text
+├── .streamlit/config.toml        # app theme
 ├── app/
 │   └── streamlit_app.py          # interactive web app
 ├── src/
@@ -100,6 +119,7 @@ Draw a digit with your mouse or upload an image — the CNN predicts in real tim
 ├── models/
 │   └── cnn_mnist.h5              # trained model (511 KB)
 ├── results/                      # metrics, confusion matrix, ROC, curves
+├── screenshots/                  # app screenshots for this README
 ├── samples/                      # sample images for testing
 ├── requirements.txt
 ├── .gitignore
@@ -159,7 +179,6 @@ streamlit run app/streamlit_app.py
 - Extend to EMNIST (letters a–z, A–Z).
 - Full-word recognition with CRNN + CTC loss.
 - Data augmentation (rotation, shift, zoom) for real-world robustness.
-- Deploy on Streamlit Community Cloud for a public URL.
 
 ---
 
