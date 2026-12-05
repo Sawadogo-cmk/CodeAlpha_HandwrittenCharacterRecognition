@@ -1,0 +1,20 @@
+# Digit recognition app theme: "midnight neon" (dark, locked)
+
+[theme]
+base = "dark"
+primaryColor = "#A78BFA"
+backgroundColor = "#07071A"
+secondaryBackgroundColor = "#11112B"
+textColor = "#E9E7FF"
+linkColor = "#67E8F9"
+borderColor = "#24244A"
+showWidgetBorder = true
+baseRadius = "14px"
+buttonRadius = "999px"
+font = "'Outfit':https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+headingFont = "'Sora':https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+headingFontWeights = [800, 700, 600, 600, 600, 600]
+chartCategoricalColors = ["#A78BFA", "#2A2A55"]
+paddingTop = "2rem"
