@@ -15,4 +15,7 @@ models/*.keras
 Thumbs.db
 # IDE / AI assistant artifacts
 .agents/
-.claude/video/hand_written.mp4
+.claude/
+
+# Raw screen recording (the version with music is committed)
+video/hand_written.mp4
