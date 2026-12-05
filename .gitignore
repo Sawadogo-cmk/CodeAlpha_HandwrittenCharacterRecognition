@@ -15,4 +15,4 @@ models/*.keras
 Thumbs.db
 # IDE / AI assistant artifacts
 .agents/
-.claude/
+.claude/video/hand_written.mp4

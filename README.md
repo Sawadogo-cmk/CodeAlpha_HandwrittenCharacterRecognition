@@ -23,6 +23,10 @@
 
 ---
 
+## 🎬 Demo video
+
+▶️ **[Watch the full demo (1 min 48)](video/hand_written_music.mp4)**: drawing digits live on the deployed app.
+
 ## 📸 Screenshots
 
 <table>
